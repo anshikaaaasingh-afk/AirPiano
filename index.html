@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Air Piano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="stage">
+
+    <header class="hud">
+      <div class="hud-block">
+        <span class="hud-label">Hands seen</span>
+        <span class="hud-value" id="hand-count">0</span>
+      </div>
+      <h1 class="title">Air Piano</h1>
+      <div class="hud-block hud-block--right">
+        <span class="hud-label">Last note</span>
+        <span class="hud-value" id="last-note">—</span>
+      </div>
+    </header>
+
+    <main class="game-wrap">
+      <canvas id="scene" width="960" height="600"></canvas>
+      <video id="webcam" autoplay playsinline muted></video>
+
+      <div id="status" class="status">
+        <div class="status-card">
+          <p class="status-title">Waking up the camera…</p>
+          <p class="status-sub">Allow camera access, then hold both hands up.</p>
+        </div>
+      </div>
+
+      <div class="cam-preview">
+        <video id="webcam-preview" autoplay playsinline muted></video>
+        <canvas id="hand-overlay" width="160" height="120"></canvas>
+        <span class="cam-tag">tracking</span>
+      </div>
+    </main>
+
+    <footer class="instructions">
+      <ol>
+        <li><span class="step-marker">1</span> Pinch thumb + index / middle / ring / pinky</li>
+        <li><span class="step-marker">2</span> Each fingertip plays a different note</li>
+        <li><span class="step-marker">3</span> Use both hands for a wider range</li>
+      </ol>
+    </footer>
+
+  </div>
+
+  <!-- MediaPipe Hands (CDN, no install needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
