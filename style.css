@@ -1,0 +1,210 @@
+:root {
+  --bg: #12142380;
+  --bg-solid: #12111f;
+  --panel: #1d1c33;
+  --panel-line: #322f56;
+  --paper: #eee9f7;
+  --paper-dim: #a8a3c4;
+  --gold: #f2b84b;
+  --gold-dim: #a67c2e;
+  --coral: #ef7d68;
+
+  --font-display: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg-solid);
+  color: var(--paper);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 24px 16px;
+  gap: 14px;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 30px);
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--paper);
+}
+
+.hud-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 120px;
+}
+
+.hud-block--right {
+  align-items: flex-end;
+}
+
+.hud-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--paper-dim);
+}
+
+.hud-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--gold);
+}
+
+/* ---------- Scene area ---------- */
+.game-wrap {
+  position: relative;
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--panel-line);
+  background: radial-gradient(120% 100% at 50% 0%, #221f3d 0%, #12111f 70%);
+  min-height: 0;
+}
+
+#scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#webcam {
+  display: none;
+}
+
+.status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 9, 20, 0.72);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.4s ease;
+}
+
+.status.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.status-card {
+  text-align: center;
+  padding: 22px 30px;
+  border: 1px solid var(--panel-line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.status-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.status-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--paper-dim);
+}
+
+/* ---------- Camera preview (corner PIP) ---------- */
+.cam-preview {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 160px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--panel-line);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.cam-preview video,
+.cam-preview canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+.cam-tag {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(0,0,0,0.55);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--gold);
+}
+
+/* ---------- Instructions ---------- */
+.instructions {
+  flex-shrink: 0;
+}
+
+.instructions ol {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.instructions li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--paper-dim);
+}
+
+.step-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
