@@ -1,9 +1,3 @@
-/* ---------------------------------------------------------
-   Air Piano
-   Pinch thumb + index / middle / ring / pinky to play notes.
-   Left hand = lower octave, right hand = upper octave.
-   Vanilla JS + MediaPipe Hands + Web Audio API.
---------------------------------------------------------- */
 
 // ---------- DOM ----------
 const canvas = document.getElementById("scene");
